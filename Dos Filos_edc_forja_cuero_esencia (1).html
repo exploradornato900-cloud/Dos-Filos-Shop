@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dos Filos|  Forja, Cuero & Esencia</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif clásica madura) & Plus Jakarta Sans (Sans-serif limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconografía nítida -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        leather: {
+                            950: '#2A190E',
+                            900: '#3D2516',
+                            800: '#5C3A21', // Café cuero profundo
+                            700: '#724929',
+                            600: '#8B5A2B', // Café cuero cálido
+                            500: '#A67242',
+                            200: '#DFD2C4',
+                            100: '#F2ECE4',
+                        },
+                        charcoal: {
+                            950: '#0B0A0A',
+                            900: '#121212', // Negro carbón principal
+                            800: '#1A1918', // Negro carbón cálido
+                            700: '#292725',
+                        },
+                        ivory: {
+                            50: '#FFFFFF',
+                            100: '#FAF7F2', // Blanco marfil cálido
+                            200: '#F0EAE0', // Crema suave
+                            300: '#E2D8C8',
+                        },
+                        brass: {
+                            400: '#D4B36E',
+                            500: '#C5A059', // Latón / Oro viejo
+                            600: '#A3803E',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Barra de desplazamiento personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF7F2; }
+        ::-webkit-scrollbar-thumb { background: #8B5A2B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5C3A21; }
+
+        /* Textura sutil de grano */
+        .bg-grain {
+            background-image: radial-gradient(rgba(92, 58, 33, 0.05) 1px, transparent 0);
+            background-size: 22px 22px;
+        }
+
+        /* Zoom suave en tarjetas */
+        .product-card:hover .product-img {
+            transform: scale(1.06);
+        }
+
+        /* Animación de pulso suave para botón de video */
+        @keyframes subtlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .play-pulse {
+            animation: subtlePulse 2.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-ivory-100 text-charcoal-800 font-sans antialiased selection:bg-leather-800 selection:text-ivory-100">
+
+    <!-- Barra Superior Informativa -->
+    <div class="bg-charcoal-950 text-ivory-200 text-xs py-2 px-4 text-center tracking-widest uppercase border-b border-leather-800/60">
+        <span class="text-brass-500 font-semibold mr-2">✦ Probado en Campo y Uso Real</span> 
+        Envío nacional gratis en pedidos desde $1,499 MXN • Reseñas en video en cada artículo
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. NAVEGACIÓN PRINCIPAL                                               -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-ivory-100/95 backdrop-blur-md border-b border-ivory-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Botón Menú Móvil -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobile-menu-btn" type="button" class="text-charcoal-800 hover:text-leather-800 p-2 rounded-lg" aria-label="Abrir menú">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Logotipo VALERIO EDC -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-leather-800 border border-brass-500/70 flex items-center justify-center text-brass-400 shadow-sm group-hover:bg-charcoal-900 transition-colors">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M12 2L4 7v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V7l-8-5z"/>
+                            <path d="M8.5 10l3.5 6 3.5-6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-wider text-charcoal-900 block leading-none">VALERIO EDC</span>
+                        <span class="text-[10px] tracking-[0.24em] text-leather-800 uppercase font-semibold block mt-0.5">Forja, Cuero & Esencia</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación Escritorio (Los 3 Pilares + Bitácora) -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <button onclick="filtrarDesdeNav('cuidado')" class="text-sm font-medium text-charcoal-800 hover:text-leather-800 transition-colors">
+                        Cuidado & Esencia
+                    </button>
+                    <button onclick="filtrarDesdeNav('edc')" class="text-sm font-medium text-charcoal-800 hover:text-leather-800 transition-colors">
+                        EDC Diario
+                    </button>
+                    <button onclick="filtrarDesdeNav('camping')" class="text-sm font-medium text-charcoal-800 hover:text-leather-800 transition-colors">
+                        Camping & Supervivencia
+                    </button>
+                    <a href="#bitacora-videos" class="text-sm font-semibold text-leather-800 hover:text-brass-600 transition-colors flex items-center gap-1.5 border-l border-ivory-300 pl-6">
+                        <i class="fa-brands fa-youtube text-red-700"></i>
+                        <span>Bitácora en Video</span>
+                    </a>
+                    <a href="#dos-socios" class="text-sm font-medium text-charcoal-700 hover:text-leather-800 transition-colors">
+                        Dos Socios
+                    </a>
+                </nav>
+
+                <!-- Botón Carrito / Equipo -->
+                <div class="flex items-center gap-3">
+                    <button id="open-cart-btn" class="relative flex items-center gap-2.5 bg-charcoal-900 hover:bg-leather-800 text-ivory-100 px-4 py-2.5 rounded-xl transition-all duration-200 shadow-sm active:scale-95">
+                        <i class="fa-solid fa-bag-shopping text-brass-500 text-sm"></i>
+                        <span class="hidden sm:inline text-xs font-semibold tracking-wider uppercase">Tu Equipo</span>
+                        <span id="cart-count-badge" class="bg-brass-500 text-charcoal-950 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-ivory-50 border-b border-ivory-300 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <button onclick="filtrarDesdeNav('cuidado'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal-800 hover:bg-ivory-200">
+                1. Cuidado Masculino & Esencia
+            </button>
+            <button onclick="filtrarDesdeNav('edc'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal-800 hover:bg-ivory-200">
+                2. EDC Diario (Puente Esencial)
+            </button>
+            <button onclick="filtrarDesdeNav('camping'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal-800 hover:bg-ivory-200">
+                3. Camping & Supervivencia Outdoor
+            </button>
+            <a href="#bitacora-videos" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-leather-800 bg-ivory-200/70">
+                <i class="fa-brands fa-youtube text-red-700 mr-1.5"></i> Bitácora de Video-Reseñas
+            </a>
+            <a href="#dos-socios" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal-700">
+                Filosofía: Dos Socios, Un Estándar
+            </a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION                                                       -->
+    <!-- ===================================================================== -->
+    <section class="relative bg-charcoal-900 text-ivory-100 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=2000&q=80" 
+                onerror="this.src='https://placehold.co/1920x1080/3D2516/FAF7F2?text=VALERIO+EDC+-+Forja,+Cuero+%26+Esencia'"
+                alt="Equipamiento masculino de cuero, acero y fragancias" 
+                class="w-full h-full object-cover object-center opacity-35 scale-105"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-charcoal-950 via-charcoal-900/90 to-leather-950/65"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-leather-900/90 border border-brass-500/40 text-brass-400 text-xs font-semibold tracking-widest uppercase mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brass-500"></span>
+                    Cuidado Personal • EDC Diario • Supervivencia Outdoor
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory-50 leading-[1.08] tracking-tight mb-6">
+                    Presencia impecable en la ciudad. <span class="text-brass-500 italic font-normal">Resistencia real</span> en el campo.
+                </h1>
+                
+                <p class="text-ivory-200/90 text-base sm:text-lg leading-relaxed mb-9 font-light max-w-2xl">
+                    Unimos lo mejor de dos mundos: fórmulas naturales para el cuidado del cabello, barba y fragancia personal, junto con herramientas EDC y equipo de campismo puestos a prueba frente a cámara antes de llegar a tus manos.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#catalogo" class="inline-flex items-center justify-center gap-2.5 bg-brass-500 hover:bg-brass-400 text-charcoal-950 font-bold px-7 py-4 rounded-xl transition-all duration-200 shadow-lg text-sm tracking-wide">
+                        <span>Explorar los 3 Pilares</span>
+                        <i class="fa-solid fa-arrow-down text-xs"></i>
+                    </a>
+                    <a href="#bitacora-videos" class="inline-flex items-center justify-center gap-2.5 bg-charcoal-800/90 hover:bg-leather-800 text-ivory-100 border border-ivory-200/20 font-medium px-7 py-4 rounded-xl transition-all duration-200 text-sm tracking-wide">
+                        <i class="fa-solid fa-circle-play text-brass-500 text-base"></i>
+                        <span>Ver Pruebas en Video</span>
+                    </a>
+                </div>
+
+                <!-- Tarjetas Rápidas de los 3 Pilares -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-14 pt-8 border-t border-ivory-200/15">
+                    <button onclick="filtrarDesdeNav('cuidado')" class="text-left p-4 rounded-xl bg-charcoal-800/60 hover:bg-leather-900/70 border border-ivory-200/10 transition-all group">
+                        <span class="text-[10px] uppercase tracking-widest text-brass-400 font-bold">Pilar I</span>
+                        <h3 class="font-serif text-xl font-bold text-ivory-50 group-hover:text-brass-400 transition-colors">Cuidado & Esencia</h3>
+                        <p class="text-xs text-ivory-200/70 mt-1">Raíz capilar, barba y perfumería masculina.</p>
+                    </button>
+                    <button onclick="filtrarDesdeNav('edc')" class="text-left p-4 rounded-xl bg-charcoal-800/60 hover:bg-leather-900/70 border border-ivory-200/10 transition-all group">
+                        <span class="text-[10px] uppercase tracking-widest text-brass-400 font-bold">Pilar II • Puente</span>
+                        <h3 class="font-serif text-xl font-bold text-ivory-50 group-hover:text-brass-400 transition-colors">EDC Diario</h3>
+                        <p class="text-xs text-ivory-200/70 mt-1">Atomizadores, piel genuina y luz portátil.</p>
+                    </button>
+                    <button onclick="filtrarDesdeNav('camping')" class="text-left p-4 rounded-xl bg-charcoal-800/60 hover:bg-leather-900/70 border border-ivory-200/10 transition-all group">
+                        <span class="text-[10px] uppercase tracking-widest text-brass-400 font-bold">Pilar III</span>
+                        <h3 class="font-serif text-xl font-bold text-ivory-50 group-hover:text-brass-400 transition-colors">Camping & Outdoor</h3>
+                        <p class="text-xs text-ivory-200/70 mt-1">Filos D2, fuego y equipo de montaña.</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SECCIÓN: DOS SOCIOS, UN ESTÁNDAR                                   -->
+    <!-- ===================================================================== -->
+    <section id="dos-socios" class="py-16 sm:py-24 bg-ivory-200/70 border-b border-ivory-300 bg-grain">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold tracking-[0.22em] text-leather-800 uppercase block mb-2">Nuestra Alianza</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-900">
+                    Dos Socios, Un Estándar Innegociable
+                </h2>
+                <p class="text-charcoal-700 text-sm sm:text-base mt-4 leading-relaxed">
+                    VALERIO EDC nace de la unión de dos hermanos con una misma obsesión: filtrar el ruido del mercado y ofrecer únicamente artículos que nosotros mismos usamos a diario. <strong>Nada entra a este catálogo sin pasar nuestra prueba real.</strong>
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 items-stretch">
+                <!-- Socio 1: Hermano (Cuidado & Esencia) -->
+                <div class="bg-ivory-50 rounded-2xl p-7 border border-ivory-300 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-lg bg-leather-100 text-leather-800 text-xs font-bold uppercase tracking-wider">Línea Cuidado & Esencia</span>
+                            <div class="w-10 h-10 rounded-xl bg-leather-800 text-brass-400 flex items-center justify-center">
+                                <i class="fa-solid fa-spray-can-sparkles"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal-900 mb-3">La Ciencia del Aseo & Aroma</h3>
+                        <p class="text-sm text-charcoal-700 leading-relaxed mb-4">
+                            Curada por mi hermano, especialista en fórmulas botánicas y perfumería masculina. Probamos cada champú de romero, tónico fortalecedor de raíz y extracto amaderado en nuestra propia rutina antes de aprobar un lote.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-ivory-200 text-xs text-leather-800 font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-check-circle text-brass-600"></i>
+                        <span>Ingredientes honestos, cero relleno sintético</span>
+                    </div>
+                </div>
+
+                <!-- El Puente: EDC Diario (Ambos Socios) -->
+                <div class="bg-charcoal-900 text-ivory-100 rounded-2xl p-7 border border-brass-500/40 shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-lg bg-brass-500/20 text-brass-400 text-xs font-bold uppercase tracking-wider border border-brass-500/30">El Puente • Ambos Socios</span>
+                            <div class="w-10 h-10 rounded-xl bg-brass-500 text-charcoal-950 flex items-center justify-center">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-ivory-50 mb-3">EDC Diario del Hombre Moderno</h3>
+                        <p class="text-sm text-ivory-200/85 leading-relaxed mb-4">
+                            El punto de encuentro en tus bolsillos. Desde un atomizador de aluminio aeronáutico recargado con tu perfume favorito hasta una cartera de piel vacuna genuina, linterna compacta y multiherramienta para resolver el día.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-ivory-200/15 text-xs text-brass-400 font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Utilidad cotidiana probada en ciudad y ruta</span>
+                    </div>
+                </div>
+
+                <!-- Socio 2: Carlos (Camping & Supervivencia) -->
+                <div class="bg-ivory-50 rounded-2xl p-7 border border-ivory-300 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-lg bg-charcoal-800 text-ivory-100 text-xs font-bold uppercase tracking-wider">Línea Camping & Outdoor</span>
+                            <div class="w-10 h-10 rounded-xl bg-charcoal-900 text-brass-400 flex items-center justify-center">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal-900 mb-3">Forja, Fuego y Resistencia</h3>
+                        <p class="text-sm text-charcoal-700 leading-relaxed mb-4">
+                            A cargo de Carlos. Ponemos a prueba la retención de filo en acero D2, encendedores resistentes al viento y la lluvia, y botellas térmicas de grado alimenticio en salidas reales de campismo, senderismo y taller.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-ivory-200 text-xs text-leather-800 font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-video text-brass-600"></i>
+                        <span>Documentado en nuestro canal de YouTube</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. CATÁLOGO INTERACTIVO POR LOS 3 PILARES                              -->
+    <!-- ===================================================================== -->
+    <section id="catalogo" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Encabezado y Buscador -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <span class="text-xs font-bold tracking-[0.2em] text-leather-800 uppercase block mb-2">Equipamiento Seleccionado</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900">Catálogo de la Tienda</h2>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-leather-600 text-xs"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Buscar romero, atomizador, D2..." 
+                        class="w-full sm:w-64 pl-9 pr-4 py-2.5 bg-ivory-50 border border-ivory-300 rounded-xl text-sm text-charcoal-900 placeholder-leather-500 focus:outline-none focus:border-leather-800"
+                    >
+                </div>
+                <select id="sort-select" class="px-4 py-2.5 bg-ivory-50 border border-ivory-300 rounded-xl text-sm text-charcoal-800 focus:outline-none focus:border-leather-800">
+                    <option value="featured">Ordenar: Destacados</option>
+                    <option value="price-asc">Precio: Menor a Mayor</option>
+                    <option value="price-desc">Precio: Mayor a Menor</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Pestañas / Filtros Interactivos por Pilar -->
+        <div id="category-filters" class="flex flex-wrap gap-2.5 mb-10 pb-5 border-b border-ivory-300">
+            <button data-category="todos" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-leather-800 text-ivory-50 shadow-sm">
+                Todos (12)
+            </button>
+            <button data-category="cuidado" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-ivory-50 text-charcoal-800 border border-ivory-300 hover:border-leather-800">
+                <i class="fa-solid fa-leaf text-brass-600 mr-1.5"></i>Cuidado & Esencia
+            </button>
+            <button data-category="edc" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-ivory-50 text-charcoal-800 border border-ivory-300 hover:border-leather-800">
+                <i class="fa-solid fa-compass text-brass-600 mr-1.5"></i>EDC Diario
+            </button>
+            <button data-category="camping" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-ivory-50 text-charcoal-800 border border-ivory-300 hover:border-leather-800">
+                <i class="fa-solid fa-campground text-brass-600 mr-1.5"></i>Camping & Supervivencia
+            </button>
+        </div>
+
+        <!-- Cuadrícula de Productos -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+            <!-- Inyectado dinámicamente desde PRODUCTS -->
+        </div>
+
+        <!-- Estado Vacío -->
+        <div id="empty-state" class="hidden text-center py-16 bg-ivory-50 rounded-2xl border border-ivory-300">
+            <i class="fa-solid fa-compass text-3xl text-leather-600 mb-3"></i>
+            <h3 class="font-serif text-2xl font-bold text-charcoal-900">Sin coincidencias en el inventario</h3>
+            <p class="text-sm text-charcoal-700 mt-1 mb-4">Prueba con otra palabra clave o regresa a todos los pilares.</p>
+            <button onclick="resetearFiltros()" class="px-5 py-2.5 bg-leather-800 text-ivory-50 rounded-xl text-xs font-semibold uppercase tracking-wider">Ver Todo el Catálogo</button>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. BITÁCORA DE PRUEBAS EN CAMPO (YOUTUBE & RESEÑAS EN VIDEO)          -->
+    <!-- ===================================================================== -->
+    <section id="bitacora-videos" class="py-16 sm:py-24 bg-charcoal-900 text-ivory-100 border-t border-leather-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-brass-400 text-xs font-bold uppercase tracking-[0.2em] mb-2">
+                        <i class="fa-brands fa-youtube text-red-500 text-sm"></i>
+                        <span>Canal Oficial • Transparencia Total</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory-50">
+                        Bitácora de Pruebas en Campo
+                    </h2>
+                    <p class="text-sm text-ivory-200/80 mt-2 max-w-2xl">
+                        Antes de poner un solo peso de inventario en la tienda, grabamos la prueba real: analizamos ingredientes, resistencia al agua, retención de filo y durabilidad en el bolsillo.
+                    </p>
+                </div>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-charcoal-800 hover:bg-leather-800 border border-brass-500/40 text-brass-400 text-xs font-bold uppercase tracking-wider transition-all shrink-0">
+                    <i class="fa-brands fa-youtube text-base text-red-500"></i>
+                    <span>Suscribirse al Canal</span>
+                </a>
+            </div>
+
+            <!-- Tarjetas Destacadas de Video-Reseñas -->
+            <div id="featured-videos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Se llena automáticamente con las reseñas destacadas de los 3 pilares -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. AVISO DE VENTA RESPONSABLE (+18 AÑOS Y USO RECREATIVO)             -->
+    <!-- ===================================================================== -->
+    <section class="bg-charcoal-950 text-ivory-200 py-10 border-t border-ivory-200/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-charcoal-800/90 border border-brass-500/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-leather-800 border border-brass-500/50 text-brass-400 flex items-center justify-center shrink-0 mt-1">
+                        <span class="font-serif font-bold text-lg">+18</span>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-ivory-50">Política de Venta Responsable y Uso Recreativo</h3>
+                        <p class="text-xs sm:text-sm text-ivory-200/80 mt-1.5 leading-relaxed max-w-3xl">
+                            La venta de navajas plegables y cuchillos de monte en nuestra línea <strong>Camping & Supervivencia</strong> es estrictamente exclusiva para <strong>mayores de 18 años</strong>. Todos nuestros filos están diseñados exclusivamente para campismo, senderismo, pesca, trabajo en taller y colección. El cliente es responsable de cumplir con la normativa local vigente sobre transporte y uso en espacios públicos.
+                        </p>
+                    </div>
+                </div>
+                <div class="shrink-0">
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-charcoal-950 text-brass-400 text-xs font-semibold border border-ivory-200/10">
+                        <i class="fa-solid fa-scale-balanced"></i> Uso Campismo & Trabajo
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. FOOTER                                                             -->
+    <!-- ===================================================================== -->
+    <footer class="bg-charcoal-950 text-ivory-200 pt-14 pb-10 border-t border-ivory-200/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-ivory-200/10">
+                <!-- Columna Marca -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-leather-800 border border-brass-500/60 flex items-center justify-center text-brass-400">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <path d="M12 2L4 7v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V7l-8-5z"/>
+                                <path d="M8.5 10l3.5 6 3.5-6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-serif text-xl font-bold tracking-wider text-ivory-50 block leading-none">VALERIO EDC</span>
+                            <span class="text-[9px] tracking-[0.24em] text-brass-400 uppercase font-semibold block mt-0.5">Forja, Cuero & Esencia</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-ivory-200/70 leading-relaxed mb-5">
+                        Proyecto fundado por dos hermanos en México. Cuidado masculino natural, esenciales EDC de uso diario y equipo outdoor probado frente a cámara.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#bitacora-videos" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-charcoal-800 hover:bg-red-800 flex items-center justify-center text-ivory-200 transition-colors">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="#catalogo" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-charcoal-800 hover:bg-leather-800 flex items-center justify-center text-ivory-200 transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#catalogo" aria-label="WhatsApp" class="w-9 h-9 rounded-lg bg-charcoal-800 hover:bg-[#25D366] hover:text-charcoal-950 flex items-center justify-center text-ivory-200 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Los 3 Pilares -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-ivory-50 mb-4">Los 3 Pilares</h4>
+                    <ul class="space-y-2.5 text-xs text-ivory-200/75">
+                        <li><button onclick="filtrarDesdeNav('cuidado')" class="hover:text-brass-400 transition-colors">1. Cuidado Masculino & Esencia</button></li>
+                        <li><button onclick="filtrarDesdeNav('edc')" class="hover:text-brass-400 transition-colors">2. EDC Diario (Puente Esencial)</button></li>
+                        <li><button onclick="filtrarDesdeNav('camping')" class="hover:text-brass-400 transition-colors">3. Camping & Supervivencia</button></li>
+                        <li><a href="#bitacora-videos" class="hover:text-brass-400 transition-colors">Bitácora de Pruebas en Video</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna Garantía -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-ivory-50 mb-4">Garantía de los Socios</h4>
+                    <ul class="space-y-2.5 text-xs text-ivory-200/75">
+                        <li><a href="#dos-socios" class="hover:text-brass-400 transition-colors">Protocolo "Probado en Campo"</a></li>
+                        <li><a href="#catalogo" class="hover:text-brass-400 transition-colors">Fórmulas Capilares sin Sulfatos</a></li>
+                        <li><a href="#catalogo" class="hover:text-brass-400 transition-colors">Acero D2 y Piel Vacuna Real</a></li>
+                        <li><a href="#catalogo" class="hover:text-brass-400 transition-colors">Política de Venta +18 Años</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna Contacto -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-ivory-50 mb-4">Pedidos Directos</h4>
+                    <ul class="space-y-3 text-xs text-ivory-200/75">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-truck-fast text-brass-400 mt-0.5"></i>
+                            <span>Envíos asegurados a toda la República Mexicana.</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-brass-400"></i>
+                            <span>Cotización y cierre directo por WhatsApp Business</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-envelope text-brass-400"></i>
+                            <span>contacto@valerioedc.mx</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-200/50">
+                <p>© 2026 VALERIO EDC — Forja, Cuero & Esencia. Todos los derechos reservados.</p>
+                <p>Precios expresados en Pesos Mexicanos (MXN).</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: VISTA RÁPIDA DE PRODUCTO                                     -->
+    <!-- ===================================================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal-950/85 backdrop-blur-sm">
+        <div class="bg-ivory-100 border border-ivory-300 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl relative max-h-[92vh] overflow-y-auto">
+            <button id="close-modal-btn" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-charcoal-900/85 text-ivory-100 hover:bg-leather-800 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content" class="grid md:grid-cols-2">
+                <!-- Contenido inyectado por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: REPRODUCTOR DE VIDEO-RESEÑA ("PROBADO EN CAMPO")             -->
+    <!-- ===================================================================== -->
+    <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal-950/90 backdrop-blur-md">
+        <div class="bg-charcoal-900 text-ivory-100 border border-brass-500/40 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl relative max-h-[94vh] overflow-y-auto">
+            <!-- Barra superior del modal de video -->
+            <div class="px-6 py-4 bg-charcoal-950 border-b border-ivory-200/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brass-400">Bitácora de Prueba Real • VALERIO EDC</span>
+                </div>
+                <button id="close-video-btn" class="w-8 h-8 rounded-lg bg-charcoal-800 hover:bg-leather-800 text-ivory-100 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Contenedor del Reproductor + Veredicto de los Socios -->
+            <div id="video-modal-body" class="p-6">
+                <!-- Inyectado dinámicamente por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CARRITO LATERAL INTERACTIVO (MXN + WHATSAPP BUSINESS)                 -->
+    <!-- ===================================================================== -->
+    <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-charcoal-950/75 backdrop-blur-xs transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-ivory-100 text-charcoal-900 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-ivory-300">
+        <!-- Encabezado Carrito -->
+        <div class="px-6 py-5 bg-charcoal-900 text-ivory-100 flex items-center justify-between border-b border-leather-800">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-brass-500"></i>
+                <h3 class="font-serif text-xl font-bold tracking-wide">Tu Selección de Equipo</h3>
+            </div>
+            <button id="close-cart-btn" class="w-8 h-8 rounded-lg bg-charcoal-800 hover:bg-leather-800 text-ivory-200 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Barra de Progreso Envío Gratis -->
+        <div class="px-6 py-3 bg-ivory-200 border-b border-ivory-300">
+            <p id="shipping-msg" class="text-xs font-medium text-charcoal-800 mb-1.5">
+                Envío gratis en pedidos mayores a <span class="font-bold text-leather-800">$1,499 MXN</span>.
+            </p>
+            <div class="w-full h-1.5 bg-ivory-300 rounded-full overflow-hidden">
+                <div id="shipping-bar" class="h-full bg-leather-800 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Lista de Productos en Carrito -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Renderizado dinámicamente -->
+        </div>
+
+        <!-- Resumen y Botón WhatsApp Business -->
+        <div class="p-6 bg-ivory-50 border-t border-ivory-300 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-charcoal-700">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="font-semibold">$0 MXN</span>
+                </div>
+                <div class="flex justify-between text-charcoal-700">
+                    <span>Envío nacional estimado</span>
+                    <span id="cart-shipping" class="font-medium text-leather-800">$0 MXN</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-charcoal-950 pt-2 border-t border-ivory-300">
+                    <span>Total a pagar</span>
+                    <span id="cart-total" class="font-serif text-xl text-leather-800">$0 MXN</span>
+                </div>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+                <button onclick="enviarPedidoWhatsApp()" class="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#1fb858] text-charcoal-950 font-bold rounded-xl text-sm flex items-center justify-center gap-2.5 shadow-md transition-all active:scale-98">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Enviar Pedido por WhatsApp</span>
+                </button>
+                <p class="text-[11px] text-center text-charcoal-700">
+                    Se abrirá WhatsApp con tu lista armada para confirmar disponibilidad y envío directo con los socios.
+                </p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-charcoal-900 text-ivory-50 border border-brass-500/60 px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm">
+            <div class="w-7 h-7 rounded-full bg-brass-500/20 text-brass-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check text-xs"></i>
+            </div>
+            <p id="toast-message" class="text-xs sm:text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT (FÁCIL DE PERSONALIZAR POR LOS SOCIOS)              -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * ===================================================================
+         * CONFIGURACIÓN GENERAL DE LA TIENDA
+         * Cambia aquí tu número de WhatsApp Business (código de país + 10 dígitos)
+         * ===================================================================
+         */
+        const CONFIG_TIENDA = {
+            whatsappNumero: "5213300000000", // Ejemplo México: 52 + 1 + 10 dígitos
+            nombreTienda: "VALERIO EDC — Forja, Cuero & Esencia",
+            envioGratisDesde: 1499,
+            costoEnvioBase: 149
+        };
+
+        /**
+         * ===================================================================
+         * CATÁLOGO DE PRODUCTOS (12 ARTÍCULOS EN LOS 3 PILARES)
+         * -------------------------------------------------------------------
+         * CÓMO AGREGAR TUS VIDEOS DE YOUTUBE O MP4:
+         * - Para YouTube normal o Shorts: pon el enlace en `videoUrl`, por ejemplo:
+         *   "https://www.youtube.com/watch?v=TU_ID_DE_VIDEO" o "https://youtu.be/TU_ID"
+         * - Para un archivo MP4 propio: pon "videos/mi-prueba.mp4"
+         * - Si lo dejas vacío (""), se mostrará el reproductor interactivo de
+         *   demostración con la bitácora escrita y fotografías de la prueba.
+         * ===================================================================
+         */
+        const PRODUCTS = [
+            // ===============================================================
+            // PILAR 1: CUIDADO MASCULINO & ESENCIA (LÍNEA DEL HERMANO)
+            // ===============================================================
+            {
+                id: "cuidado-01",
+                name: "Champú Natural Anticaída Romero, Chile & Bergamota",
+                category: "cuidado",
+                categoryLabel: "Cuidado & Esencia",
+                socioResponsable: "Línea Cuidado & Esencia",
+                material: "Sin Sulfatos ni Parabenos • 500 ml",
+                price: 290,
+                badge: "Probado 30 Días",
+                featuredVideo: true,
+                image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80",
+                videoUrl: "", // Pega aquí tu link de YouTube cuando subas la reseña
+                videoDuration: "04:18",
+                videoSummary: "Prueba de lavado diario durante 4 semanas: revisamos espuma natural sin sulfatos, sensación térmica del extracto de chile y limpieza de grasa sin resecar.",
+                verdict: "Excelente limpieza profunda en cuero cabelludo graso. El aroma herbal de romero y bergamota es fresco, sobrio y nada empalagoso.",
+                description: "Fórmula botánica concentrada diseñada para estimular la microcirculación del folículo capilar desde el baño diario. Limpia el exceso de sebo sin agredir la raíz.",
+                specs: [
+                    "Extracto real de romero, chile y aceite de bergamota",
+                    "0% sulfatos agresivos, 0% parabenos y 0% siliconas",
+                    "Botella ámbar de 500 ml con dispensador práctico"
+                ]
+            },
+            {
+                id: "cuidado-02",
+                name: "Tónico Capilar Fortalecedor de Raíz (Romero & Péptidos)",
+                category: "cuidado",
+                categoryLabel: "Cuidado & Esencia",
+                socioResponsable: "Línea Cuidado & Esencia",
+                material: "Aplicación Directa Sin Enjuague • 120 ml",
+                price: 340,
+                badge: "Alta Concentración",
+                featuredVideo: false,
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80",
+                videoUrl: "",
+                videoDuration: "03:45",
+                videoSummary: "Demostración de absorción nocturna en entradas y coronilla: comprobamos que no deja el cabello tieso ni grasoso al día siguiente.",
+                verdict: "Al quedarse horas en la raíz (a diferencia del champú que se enjuaga), potencia mucho mejor el fortalecimiento capilar.",
+                description: "Loción ligera de rápida absorción con destilado puro de romero, biotina y péptidos fortificantes para aplicar directamente sobre el cuero cabelludo con masaje circular.",
+                specs: [
+                    "Gotero de precisión para aplicación directa en raíz",
+                    "Textura acuosa ligera: no engrasa ni mancha la almohada",
+                    "Ideal para uso nocturno constante"
+                ]
+            },
+            {
+                id: "cuidado-03",
+                name: "Dúo Aceite & Bálsamo para Barba (Cedro & Sándalo)",
+                category: "cuidado",
+                categoryLabel: "Cuidado & Esencia",
+                socioResponsable: "Línea Cuidado & Esencia",
+                material: "Aceite de Argán, Jojoba & Cera de Abeja",
+                price: 460,
+                badge: "Aroma Maduro",
+                featuredVideo: false,
+                image: "https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=800&q=80",
+                videoUrl: "",
+                videoDuration: "05:10",
+                videoSummary: "Prueba de domado en barba media-larga: evaluamos hidratación de la piel debajo del vello y fijación natural sin brillo artificial.",
+                verdict: "Suaviza la picazón desde la primera semana y deja un aroma amaderado elegante que combina perfecto con cualquier perfume.",
+                description: "El aceite nutre el folículo y evita la resequedad de la piel, mientras el bálsamo con cera de abeja natural aporta control y forma durante toda la jornada.",
+                specs: [
+                    "Aceite 30 ml en vidrio ámbar + Bálsamo 60 g en lata metálica",
+                    "Notas sobrias de madera de cedro, sándalo y vetiver",
+                    "Sin aceites minerales derivados del petróleo"
+                ]
+            },
+            {
+                id: "cuidado-04",
+                name: "Extracto de Perfume de Autor 'Tabaco & Cuero'",
+                category: "cuidado",
+                categoryLabel: "Cuidado & Esencia",
+                socioResponsable: "Línea Cuidado & Esencia",
+                material: "Extrait de Parfum 25% Concentración • 50 ml",
+                price: 780,
+                badge: "Larga Duración",
+                featuredVideo: false,
+                image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80",
+                videoUrl: "",
+                videoDuration: "04:52",
+                videoSummary: "Prueba de proyección y duración en piel durante 10 horas de trabajo y salida nocturna.",
+                verdict: "Con solo 3 atomizaciones se mantiene presente más de 9 horas en piel y hasta el día siguiente en la camisa.",
+                description: "Fragancia masculina madura de alta concentración. Abre con bergamota especiada, evoluciona hacia hoja de tabaco curada y descansa sobre cuero tostado y ámbar.",
+                specs: [
+                    "Concentración Extrait de Parfum (25% esencia pura)",
+                    "Atomizador de bruma fina de alta precisión",
+                    "Ideal para recargar tu atomizador EDC de bolsillo"
+                ]
+            },
+
+            // ===============================================================
+            // PILAR 2: EDC DIARIO — EL PUENTE ENTRE AMBOS SOCIOS
+            // ===============================================================
+            {
+                id: "edc-01",
+                name: "Atomizador Recargable EDC de Aluminio Aeronáutico",
+                category: "edc",
+                categoryLabel: "EDC Diario",
+                socioResponsable: "Puente • Ambos Socios",
+                material: "Aluminio Anodizado Negro & Latón • 8 ml",
+                price: 240,
+                badge: "Esencial Diario",
+                featuredVideo: true,
+                image: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=800&q=80",
+                videoUrl: "",
+                videoDuration: "03:15",
+                videoSummary: "Prueba de hermeticidad en bolsillo y mochila: lo agitamos, lo llevamos en moto y revisamos que no fugue ni una gota.",
+                verdict: "El puente perfecto entre perfumería y EDC. Te cabe en el quinto bolsillo del pantalón para reaplicar tu perfume antes de una junta o cita.",
+                description: "Carcasa exterior de aluminio aeronáutico resistente a caídas con depósito interno de vidrio sellado. Sistema de recarga rápida sin embudo y giro retráctil sin tapa suelta.",
+                specs: [
+                    "Capacidad de 8 ml (rinde aprox. 100 atomizaciones)",
+                    "Mecanismo giratorio retráctil: no se acciona en el bolsillo",
+                    "Compatible con cualquier botella de perfume estándar"
+                ]
+            },
+            {
+                id: "edc-02",
+                name: "Cartera Minimalista Piel Vacuna + Clip de Latón",
+                category: "edc",
+                categoryLabel: "EDC Diario",
+                socioResponsable: "Puente • Ambos Socios",
+                material: "Piel Genuina Grano Completo • Café Tabaco",
+                price: 690,
+                badge: "Piel Real León",
+                featuredVideo: false,
+                image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80",
+                videoUrl: "",
+                videoDuration: "04:40",
+                videoSummary: "Prueba de bulto en pantalón delantero, resistencia de costura encerada y tensión del clip metálico para billetes.",
+                verdict: "Adiós a las carteras estorbosas que deforman el pantalón. La piel adquiere un tono más rico con el uso diario.",
+                description: "Perfil ultradelgado fabricado en piel vacuna genuina de grano completo con hilo encerado de alta tenacidad y clip interior de latón envejecido para billetes.",
+                specs: [
+                    "Capacidad cómoda para 6 a 8 tarjetas + billetes doblados",
+                    "Bloqueo RFID discreto integrado en el forro",
+                    "Dimensiones compactas: 10.5 x 7.5 cm"
+                ]
+            },
+            {
+                id: "edc-03",
+                name: "Linterna EDC Compacta 1000 Lúmenes Recargable",
+                category: "edc",
+                categoryLabel: "EDC Diario",
+                socioResponsable: "Puente • Ambos Socios",
+                material: "Aleación Aluminio Grado Militar • IP68",
+                price: 590,
+                badge: "USB-C • IP68",
+                featuredVideo: false,
+                image: "https://images.unsplash.com/photo-1590595906931-81f04f0ccebb?auto=format&fit=crop&w=800&q=80",
+                videoUrl: "",
+                videoDuration: "05:30",
+                videoSummary: "Prueba nocturna de alcance real, inmersión en agua y agarre del clip bidireccional en gorra o bolsillo.",
+                verdict: "Del tamaño de un dedo pulgar, pero ilumina un callejón o un sendero completo. Indispensable en el auto o bolsillo.",
+                description: "Linterna táctica ultracompacta con LED de alta eficiencia, 4 niveles de intensidad, base magnética para trabajar con manos libres y puerto de carga USB-C oculto.",
+                specs: [
+                    "Potencia máxima de 1,000 lúmenes y alcance de 140 m",
+                    "Base magnética trasera + clip bidireccional de acero",
+                    "Resistencia al agua y polvo certificación IP68"
+                ]
+            },
+            {
+                id: "edc-04",
+                name: "Multiherramienta Compacta de Bolsillo 12-en-1",
+                category: "edc",
+                categoryLabel: "EDC Diario",
+                socioResponsable: "Puente • Ambos Socios",
+                material: "Acero Inoxidable Pavonado + Funda",
+                price: 540,
+                badge: "Uso Diario",
+                featuredVideo: false,
+                image: "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=800&q=80",
+                videoUrl: "",
+                videoDuration: "04:05",
+                videoSummary: "Prueba de torsión en pinzas, corte de cable y ajuste de tornillería sin juego mecánico.",
+                verdict: "Compacta, sin bordes filosos incómodos al cerrarse y lo suficientemente ligera para llevarla todo el día.",
+                description: "Pinzas de punta fina con resorte interno, cortador de alambre reemplazable, desarmadores planos/cruz, sierra y abrebotellas en acabado negro mate antirreflejo.",
+                specs: [
+                    "Acero inoxidable 440C con tratamiento térmico",
+                    "Incluye funda de nylon balístico para cinturón",
+                    "Peso equilibrado: solo 195 gramos"
+                ]
+            },
+
+            // ===============================================================
+            // PILAR 3: CAMPING & SUPERVIVENCIA OUTDOOR (LÍNEA DE CARLOS)
+            // ===============================================================
+            {
+                id: "camping-01",
+                name: "Navaja Plegable Outdoor Acero D2 'Sierra'",
+                category: "camping",
+                categoryLabel: "Camping & Supervivencia",
+                socioResponsable: "Línea Camping • Carlos",
+                material: "Acero Herramienta D2 • Mango G10",
+                price: 890,
+                badge: "+18 Años • Acero D2",
+                featuredVideo: true,
+                image: "https://images.unsplash.com/photo-1589987607627-616cac5c2c5a?auto=format&fit=crop&w=800&q=80",
+                videoUrl: "",
+                videoDuration: "06:45",
+                videoSummary: "Prueba de corte en madera seca, cuerda paracord y cartón grueso; revisamos holgura de hoja y firmeza del seguro Liner-Lock.",
+                verdict: "El acero D2 mantiene el filo muchísimo más tiempo que los aceros genéricos. Apertura sobre rodamientos suave y segura para campismo.",
+                description: "Herramienta plegable diseñada para campismo, senderismo y labores de taller. Hoja drop-point de acero D2 de alto carbono con cachas texturizadas de G10 antideslizante.",
+                specs: [
+                    "Hoja de 8.6 cm en acero D2 real (dureza 59-61 HRC)",
+                    "Seguro Liner-Lock de acero grueso + clip profundo",
+                    "Uso exclusivo recreativo, campismo y trabajo (+18 años)"
+                ]
+            },
+            {
+                id: "camping-02",
+                name: "Encendedor de Doble Arco Plasma Impermeable IP56",
+                category: "camping",
+                categoryLabel: "Camping & Supervivencia",
+                socioResponsable: "Línea Camping • Carlos",
+                material: "Carcasa Sellada • Recargable USB-C",
+                price: 390,
+                badge: "Anti-Viento y Agua",
+                featuredVideo: false,
+                image: "https://images.unsplash.com/photo-1525171254930-643fc658b64e?auto=format&fit=crop&w=800&q=80",
+                videoUrl: "",
+                videoDuration: "03:50",
+                videoSummary: "Prueba frente a ventilador a máxima potencia y salpicaduras de agua: encendiendo yesca y estufa de camping sin gas.",
+                verdict: "No depende de gas butano ni piedras que se mojan. Lo recargas con el mismo cable del celular y prende con viento fuerte.",
+                description: "Encendedor outdoor de doble arco eléctrico con cierre hermético de broche metálico y sello de silicona. Ideal para encender fogatas, estufas de gas o paracord en clima húmedo.",
+                specs: [
+                    "Sin flama ni gas: funciona a cualquier altitud y viento",
+                    "Cierre hermético con sello impermeable IP56",
+                    "Incluye cordón paracord con silbato de emergencia"
+                ]
+            },
+            {
+                id: "camping-03",
+                name: "Botella Térmica Acero Inox Uso Rudo (1 Litro)",
+                category: "camping",
+                categoryLabel: "Camping & Supervivencia",
+                socioResponsable: "Línea Camping • Carlos",
+                material: "Acero Grado Alimenticio 18/8 • Doble Pared",
+                price: 620,
+                badge: "24h Frío / 12h Caliente",
+                featuredVideo: false,
+                image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
+                videoUrl: "",
+                videoDuration: "04:12",
+                videoSummary: "Prueba con termómetro tras 12 horas con café hirviendo y prueba de resistencia del recubrimiento texturizado ante golpes.",
+                verdict: "No guarda sabores metálicos, no suda por fuera en la mochila y aguanta caídas en piedra sin abollarse fácil.",
+                description: "Cantimplora térmica de 1,000 ml fabricada en acero inoxidable 304 (18/8) con aislamiento al vacío de doble pared, recubrimiento exterior powder-coat antirrayaduras y tapa roscada antiderrames.",
+                specs: [
+                    "Capacidad real de 1 Litro (boca ancha para hielos)",
+                    "Acero libre de BPA que no altera el sabor del agua o café",
+                    "Asa rígida integrada para colgar con mosquetón"
+                ]
+            },
+            {
+                id: "camping-04",
+                name: "Cuchillo de Monte 'Forja' con Funda de Cuero",
+                category: "camping",
+                categoryLabel: "Camping & Supervivencia",
+                socioResponsable: "Línea Camping • Carlos",
+                material: "Espiga Completa (Full Tang) • Cuero Grueso",
+                price: 1290,
+                badge: "+18 Años • Full Tang",
+                featuredVideo: false,
+                image: "https://images.unsplash.com/photo-1542382257-80dedb725088?auto=format&fit=crop&w=800&q=80",
+                videoUrl: "",
+                videoDuration: "07:20",
+                videoSummary: "Prueba de batoning ligero en leña de campamento, talla de estacas y ajuste de la funda de cuero vaqueta en el cinturón.",
+                verdict: "Construcción de espiga completa de una sola pieza: sólido, balanceado y acompañado de una funda de cuero genuino bien cosida.",
+                description: "Cuchillo de hoja fija de espiga completa (Full Tang) para campismo, bushcraft y actividades forestales. Cachas ergonómicas de madera estabilizada con remaches de latón.",
+                specs: [
+                    "Construcción Full Tang de 4 mm de grosor en el lomo",
+                    "Incluye funda artesanal de cuero con presilla para cinto",
+                    "Venta exclusiva mayores de 18 años • Uso campismo/pesca"
+                ]
+            }
+        ];
+
+        // ===================================================================
+        // ESTADO DE LA APLICACIÓN
+        // ===================================================================
+        let cart = [];
+        let currentCategory = "todos";
+        let searchQuery = "";
+        let sortBy = "featured";
+
+        // Referencias DOM
+        const productGrid = document.getElementById("product-grid");
+        const featuredVideosGrid = document.getElementById("featured-videos-grid");
+        const emptyState = document.getElementById("empty-state");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const searchInput = document.getElementById("search-input");
+        const sortSelect = document.getElementById("sort-select");
+
+        // ===================================================================
+        // UTILIDADES DE FORMATO Y YOUTUBE EMBED
+        // ===================================================================
+        function formatMXN(amount) {
+            return new Intl.NumberFormat("es-MX", {
+                style: "currency",
+                currency: "MXN",
+                minimumFractionDigits: 0
+            }).format(amount) + " MXN";
+        }
+
+        /**
+         * Convierte enlaces normales de YouTube o Shorts en URLs embebibles
+         */
+        function obtenerEmbedVideo(url) {
+            if (!url || url.trim() === "") return null;
+            
+            // Detectar archivo MP4 directo
+            if (url.toLowerCase().endsWith(".mp4") || url.toLowerCase().endsWith(".webm")) {
+                return { type: "mp4", src: url };
+            }
+
+            // Extraer ID de YouTube (watch?v=, youtu.be/, shorts/)
+            const regExp = /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+            const match = url.match(regExp);
+            if (match && match[1]) {
+                return {
+                    type: "youtube",
+                    src: `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0`
+                };
+            }
+            return null;
+        }
+
+        // ===================================================================
+        // RENDERIZADO DEL CATÁLOGO
+        // ===================================================================
+        function renderProducts() {
+            let filtered = PRODUCTS.filter(p => {
+                const matchesCat = currentCategory === "todos" || p.category === currentCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      p.material.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      p.description.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            if (sortBy === "price-asc") {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === "price-desc") {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            if (filtered.length === 0) {
+                productGrid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            productGrid.innerHTML = filtered.map(product => `
+                <article class="product-card bg-ivory-50 rounded-2xl border border-ivory-300 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- Imagen + Insignias + Botón Directo de Video-Reseña -->
+                        <div class="relative h-60 bg-charcoal-900 overflow-hidden">
+                            <img 
+                                src="${product.image}" 
+                                onerror="this.src='https://placehold.co/600x600/5C3A21/FAF7F2?text=${encodeURIComponent(product.name)}'"
+                                alt="${product.name}" 
+                                onclick="abrirVistaRapida('${product.id}')"
+                                class="product-img w-full h-full object-cover transition-transform duration-500 cursor-pointer"
+                            >
+                            <!-- Etiqueta superior -->
+                            <span class="absolute top-3 left-3 bg-charcoal-950/90 backdrop-blur-xs text-brass-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border border-brass-500/30">
+                                ${product.badge}
+                            </span>
+
+                            <!-- Botón Visible de Video-Reseña en cada tarjeta -->
+                            <button 
+                                onclick="abrirVideoResena('${product.id}')"
+                                class="absolute bottom-3 left-3 bg-charcoal-950/90 hover:bg-leather-800 text-ivory-50 border border-brass-500/50 px-3 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1.5 shadow-lg transition-all"
+                                title="Ver prueba real en video"
+                            >
+                                <i class="fa-solid fa-circle-play text-brass-400"></i>
+                                <span>Ver Video-Reseña</span>
+                            </button>
+
+                            <!-- Botón Vista Rápida -->
+                            <button 
+                                onclick="abrirVistaRapida('${product.id}')"
+                                class="absolute bottom-3 right-3 w-8 h-8 rounded-xl bg-ivory-100/95 text-charcoal-900 hover:bg-leather-800 hover:text-ivory-50 flex items-center justify-center shadow-md transition-all"
+                                title="Especificaciones"
+                            >
+                                <i class="fa-regular fa-eye text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Información del Producto -->
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-leather-800 block mb-1">
+                                ${product.categoryLabel}
+                            </span>
+                            <h3 onclick="abrirVistaRapida('${product.id}')" class="font-serif text-xl font-bold text-charcoal-900 leading-snug cursor-pointer hover:text-leather-800 transition-colors">
+                                ${product.name}
+                            </h3>
+                            <p class="inline-block mt-2.5 px-2.5 py-1 rounded-md bg-ivory-200 text-charcoal-800 text-[11px] font-medium">
+                                <i class="fa-solid fa-tag text-brass-600 mr-1"></i>${product.material}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pie de Tarjeta: Precio + Agregar -->
+                    <div class="px-5 pb-5 pt-3 flex items-center justify-between border-t border-ivory-200 mt-1">
+                        <div>
+                            <span class="text-[11px] text-charcoal-700 block">Precio</span>
+                            <span class="font-serif text-xl font-bold text-charcoal-950">${formatMXN(product.price)}</span>
+                        </div>
+                        <button 
+                            onclick="agregarAlCarrito('${product.id}')"
+                            class="px-4 py-2.5 bg-leather-800 hover:bg-charcoal-900 text-ivory-50 rounded-xl text-xs font-semibold tracking-wide flex items-center gap-2 transition-all active:scale-95 shadow-sm"
+                        >
+                            <i class="fa-solid fa-plus text-brass-400"></i>
+                            <span>Agregar</span>
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // ===================================================================
+        // RENDERIZADO DE LA BITÁCORA DESTACADA DE VIDEOS
+        // ===================================================================
+        function renderFeaturedVideos() {
+            const featured = PRODUCTS.filter(p => p.featuredVideo);
+            featuredVideosGrid.innerHTML = featured.map(item => `
+                <div class="bg-charcoal-800 border border-ivory-200/10 rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-brass-500/50 transition-all">
+                    <div>
+                        <div class="relative h-52 bg-charcoal-950 overflow-hidden cursor-pointer" onclick="abrirVideoResena('${item.id}')">
+                            <img 
+                                src="${item.image}" 
+                                onerror="this.src='https://placehold.co/600x400/1A1918/C5A059?text=Video+Resena'"
+                                alt="Video reseña ${item.name}" 
+                                class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-charcoal-950/40"></div>
+                            
+                            <!-- Botón Play Central -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="play-pulse w-14 h-14 rounded-full bg-brass-500 text-charcoal-950 flex items-center justify-center shadow-2xl">
+                                    <i class="fa-solid fa-play text-lg ml-0.5"></i>
+                                </div>
+                            </div>
+
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-charcoal-950/90 text-brass-400 text-[10px] font-bold uppercase tracking-wider">
+                                ${item.socioResponsable}
+                            </span>
+                            <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-charcoal-950/90 text-ivory-100 text-[11px] font-mono">
+                                ${item.videoDuration}
+                            </span>
+                        </div>
+
+                        <div class="p-5">
+                            <h3 class="font-serif text-xl font-bold text-ivory-50 group-hover:text-brass-400 transition-colors cursor-pointer" onclick="abrirVideoResena('${item.id}')">
+                                Prueba Real: ${item.name}
+                            </h3>
+                            <p class="text-xs text-ivory-200/75 mt-2 leading-relaxed">
+                                ${item.videoSummary}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-ivory-200/10">
+                        <button onclick="abrirVideoResena('${item.id}')" class="text-xs font-bold text-brass-400 hover:text-brass-500 flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-play"></i>
+                            <span>Abrir Video-Reseña</span>
+                        </button>
+                        <button onclick="agregarAlCarrito('${item.id}')" class="text-xs font-semibold text-ivory-100 hover:text-brass-400">
+                            + Agregar (${formatMXN(item.price)})
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // ===================================================================
+        // MODAL DE VIDEO-RESEÑA ("PROBADO EN CAMPO")
+        // ===================================================================
+        const videoModal = document.getElementById("video-modal");
+        const videoModalBody = document.getElementById("video-modal-body");
+        const closeVideoBtn = document.getElementById("close-video-btn");
+
+        function abrirVideoResena(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const embedInfo = obtenerEmbedVideo(product.videoUrl);
+            let playerHTML = "";
+
+            if (embedInfo && embedInfo.type === "youtube") {
+                playerHTML = `
+                    <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-ivory-200/15">
+                        <iframe class="w-full h-full" src="${embedInfo.src}" title="Video reseña ${product.name}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                `;
+            } else if (embedInfo && embedInfo.type === "mp4") {
+                playerHTML = `
+                    <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-ivory-200/15">
+                        <video class="w-full h-full" controls autoplay playsinline>
+                            <source src="${embedInfo.src}" type="video/mp4">
+                            Tu navegador no soporta reproducción de video.
+                        </video>
+                    </div>
+                `;
+            } else {
+                // Reproductor de demostración elegante listo para cuando los socios suban su enlace de YouTube
+                playerHTML = `
+                    <div class="relative aspect-video w-full rounded-xl overflow-hidden bg-charcoal-950 border border-brass-500/30 flex flex-col items-center justify-center text-center p-6">
+                        <img src="${product.image}" alt="${product.name}" class="absolute inset-0 w-full h-full object-cover opacity-25">
+                        <div class="relative z-10 max-w-md">
+                            <div class="w-14 h-14 rounded-2xl bg-leather-800/90 border border-brass-500 text-brass-400 flex items-center justify-center mx-auto mb-3 shadow-lg">
+                                <i class="fa-brands fa-youtube text-2xl"></i>
+                            </div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-brass-500/20 text-brass-400 text-[11px] font-bold uppercase tracking-wider mb-2">
+                                Espacio Listo para tu Video de YouTube
+                            </span>
+                            <h4 class="font-serif text-2xl font-bold text-ivory-50">Prueba en Campo: ${product.name}</h4>
+                            <p class="text-xs text-ivory-200/80 mt-2 leading-relaxed">
+                                Cuando grabes la reseña de este lote, solo pega el enlace de YouTube en <code class="text-brass-400">videoUrl</code> dentro del código y aparecerá aquí automáticamente.
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            videoModalBody.innerHTML = `
+                ${playerHTML}
+
+                <div class="mt-6 grid md:grid-cols-3 gap-5 items-start">
+                    <div class="md:col-span-2 space-y-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-leather-800 text-brass-400 text-[11px] font-bold uppercase">${product.socioResponsable}</span>
+                            <span class="text-xs text-ivory-200/60">Duración estimada: ${product.videoDuration}</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-ivory-50">${product.name}</h3>
+                        <p class="text-xs sm:text-sm text-ivory-200/85 leading-relaxed">
+                            <strong class="text-brass-400">Lo que pusimos a prueba:</strong> ${product.videoSummary}
+                        </p>
+                        <div class="p-4 rounded-xl bg-charcoal-800 border-l-4 border-brass-500">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brass-400 mb-1">Veredicto de los Socios:</p>
+                            <p class="text-xs sm:text-sm text-ivory-100 italic">"${product.verdict}"</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-charcoal-800 p-5 rounded-xl border border-ivory-200/10 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs text-ivory-200/70 block">Precio aprobado</span>
+                            <span class="font-serif text-2xl font-bold text-brass-400 block mt-0.5 mb-3">${formatMXN(product.price)}</span>
+                            <ul class="space-y-1.5 text-[11px] text-ivory-200/80 mb-5">
+                                ${product.specs.map(s => `<li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-brass-500 mt-0.5"></i><span>${s}</span></li>`).join("")}
+                            </ul>
+                        </div>
+                        <button 
+                            onclick="agregarAlCarrito('${product.id}'); cerrarVideoResena();"
+                            class="w-full py-3 px-4 bg-brass-500 hover:bg-brass-400 text-charcoal-950 font-bold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                        >
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Agregar al Pedido</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            videoModal.classList.remove("hidden");
+            videoModal.classList.add("flex");
+        }
+
+        function cerrarVideoResena() {
+            videoModal.classList.add("hidden");
+            videoModal.classList.remove("flex");
+            videoModalBody.innerHTML = ""; // Detiene el video si estaba reproduciéndose
+        }
+
+        closeVideoBtn.addEventListener("click", cerrarVideoResena);
+        videoModal.addEventListener("click", (e) => {
+            if (e.target === videoModal) cerrarVideoResena();
+        });
+
+        // ===================================================================
+        // MODAL DE VISTA RÁPIDA DE PRODUCTO
+        // ===================================================================
+        const productModal = document.getElementById("product-modal");
+        const modalContent = document.getElementById("modal-content");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+
+        function abrirVistaRapida(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            modalContent.innerHTML = `
+                <div class="bg-charcoal-900 h-72 md:h-full relative">
+                    <img 
+                        src="${product.image}" 
+                        onerror="this.src='https://placehold.co/600x600/5C3A21/FAF7F2?text=${encodeURIComponent(product.name)}'"
+                        alt="${product.name}" 
+                        class="w-full h-full object-cover"
+                    >
+                    <button 
+                        onclick="cerrarVistaRapida(); abrirVideoResena('${product.id}');"
+                        class="absolute bottom-4 left-4 right-4 py-2.5 px-4 bg-charcoal-950/90 hover:bg-leather-800 text-ivory-50 border border-brass-500/60 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-lg transition-all"
+                    >
+                        <i class="fa-solid fa-circle-play text-brass-400 text-sm"></i>
+                        <span>Ver Video-Reseña de Prueba (${product.videoDuration})</span>
+                    </button>
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-leather-800">${product.categoryLabel} • ${product.badge}</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-950 mt-1 mb-2">${product.name}</h3>
+                        <p class="font-serif text-2xl font-bold text-leather-800 mb-4">${formatMXN(product.price)}</p>
+                        <p class="text-sm text-charcoal-700 leading-relaxed mb-5">${product.description}</p>
+                        
+                        <div class="bg-ivory-200/80 rounded-xl p-4 mb-6 border border-ivory-300">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal-900 mb-2">Especificaciones Verificadas:</h4>
+                            <ul class="space-y-1.5 text-xs text-charcoal-800">
+                                ${product.specs.map(spec => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-brass-600 mt-0.5"></i><span>${spec}</span></li>`).join("")}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button 
+                        onclick="agregarAlCarrito('${product.id}'); cerrarVistaRapida();"
+                        class="w-full py-3.5 px-5 bg-leather-800 hover:bg-charcoal-900 text-ivory-50 font-semibold rounded-xl text-sm flex items-center justify-center gap-2 transition-all shadow-md"
+                    >
+                        <i class="fa-solid fa-bag-shopping text-brass-400"></i>
+                        <span>Agregar a mi Equipo</span>
+                    </button>
+                </div>
+            `;
+
+            productModal.classList.remove("hidden");
+            productModal.classList.add("flex");
+        }
+
+        function cerrarVistaRapida() {
+            productModal.classList.add("hidden");
+            productModal.classList.remove("flex");
+        }
+
+        closeModalBtn.addEventListener("click", cerrarVistaRapida);
+        productModal.addEventListener("click", (e) => {
+            if (e.target === productModal) cerrarVistaRapida();
+        });
+
+        // ===================================================================
+        // FILTROS Y NAVEGACIÓN
+        // ===================================================================
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove("active", "bg-leather-800", "text-ivory-50", "shadow-sm");
+                    b.classList.add("bg-ivory-50", "text-charcoal-800", "border", "border-ivory-300");
+                });
+                btn.classList.add("active", "bg-leather-800", "text-ivory-50", "shadow-sm");
+                btn.classList.remove("bg-ivory-50", "text-charcoal-800", "border", "border-ivory-300");
+                
+                currentCategory = btn.dataset.category;
+                renderProducts();
+            });
+        });
+
+        function filtrarDesdeNav(category) {
+            const targetBtn = document.querySelector(`.filter-btn[data-category="${category}"]`);
+            if (targetBtn) targetBtn.click();
+            document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function resetearFiltros() {
+            searchInput.value = "";
+            searchQuery = "";
+            sortSelect.value = "featured";
+            sortBy = "featured";
+            document.querySelector('.filter-btn[data-category="todos"]').click();
+        }
+
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        sortSelect.addEventListener("change", (e) => {
+            sortBy = e.target.value;
+            renderProducts();
+        });
+
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle("hidden");
+        }
+        mobileMenuBtn.addEventListener("click", toggleMobileMenu);
+
+        // ===================================================================
+        // CARRITO LATERAL Y PEDIDO AUTOMÁTICO POR WHATSAPP BUSINESS
+        // ===================================================================
+        const cartDrawer = document.getElementById("cart-drawer");
+        const cartOverlay = document.getElementById("cart-overlay");
+        const openCartBtn = document.getElementById("open-cart-btn");
+        const closeCartBtn = document.getElementById("close-cart-btn");
+        const cartItemsContainer = document.getElementById("cart-items-container");
+        const cartCountBadge = document.getElementById("cart-count-badge");
+        const cartSubtotalEl = document.getElementById("cart-subtotal");
+        const cartShippingEl = document.getElementById("cart-shipping");
+        const cartTotalEl = document.getElementById("cart-total");
+        const shippingMsgEl = document.getElementById("shipping-msg");
+        const shippingBarEl = document.getElementById("shipping-bar");
+
+        function abrirCarrito() {
+            cartOverlay.classList.remove("hidden");
+            cartDrawer.classList.remove("translate-x-full");
+        }
+
+        function cerrarCarrito() {
+            cartOverlay.classList.add("hidden");
+            cartDrawer.classList.add("translate-x-full");
+        }
+
+        openCartBtn.addEventListener("click", abrirCarrito);
+        closeCartBtn.addEventListener("click", cerrarCarrito);
+        cartOverlay.addEventListener("click", cerrarCarrito);
+
+        function agregarAlCarrito(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            actualizarCarritoUI();
+            mostrarToast(`"${product.name}" agregado a tu equipo.`);
+        }
+
+        function cambiarCantidad(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            actualizarCarritoUI();
+        }
+
+        function eliminarDelCarrito(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            actualizarCarritoUI();
+        }
+
+        function actualizarCarritoUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountBadge.textContent = totalItems;
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const isFreeShipping = subtotal >= CONFIG_TIENDA.envioGratisDesde;
+            const shipping = subtotal === 0 ? 0 : (isFreeShipping ? 0 : CONFIG_TIENDA.costoEnvioBase);
+            const total = subtotal + shipping;
+
+            const pct = Math.min((subtotal / CONFIG_TIENDA.envioGratisDesde) * 100, 100);
+            shippingBarEl.style.width = `${pct}%`;
+
+            if (subtotal === 0) {
+                shippingMsgEl.innerHTML = `Envío nacional gratis en pedidos desde <span class="font-bold text-leather-800">${formatMXN(CONFIG_TIENDA.envioGratisDesde)}</span>.`;
+            } else if (isFreeShipping) {
+                shippingMsgEl.innerHTML = `<i class="fa-solid fa-circle-check text-leather-800 mr-1"></i> ¡Tienes <span class="font-bold text-leather-900">Envío Nacional Gratuito</span>!`;
+            } else {
+                const restante = CONFIG_TIENDA.envioGratisDesde - subtotal;
+                shippingMsgEl.innerHTML = `Agrega <span class="font-bold text-leather-900">${formatMXN(restante)}</span> más para envío gratis.`;
+            }
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-16">
+                        <div class="w-14 h-14 rounded-2xl bg-ivory-200 text-leather-800 flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-charcoal-900">Tu equipo está vacío</h4>
+                        <p class="text-xs text-charcoal-700 mt-1 mb-5">Explora Cuidado & Esencia, EDC Diario o Camping.</p>
+                        <button onclick="cerrarCarrito()" class="px-5 py-2.5 bg-leather-800 text-ivory-50 rounded-xl text-xs font-semibold uppercase tracking-wider">Ir al Catálogo</button>
+                    </div>
+                `;
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex gap-3.5 bg-ivory-50 p-3.5 rounded-xl border border-ivory-300">
+                        <img 
+                            src="${item.image}" 
+                            onerror="this.src='https://placehold.co/150x150/5C3A21/FAF7F2?text=EDC'"
+                            alt="${item.name}" 
+                            class="w-20 h-20 rounded-lg object-cover bg-charcoal-900 shrink-0"
+                        >
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="font-serif text-base font-bold text-charcoal-900 leading-tight">${item.name}</h4>
+                                <button onclick="eliminarDelCarrito('${item.id}')" class="text-charcoal-700 hover:text-red-700 text-xs p-1" title="Quitar">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-leather-800 font-semibold mt-0.5">${formatMXN(item.price)}</p>
+                            
+                            <div class="flex items-center justify-between mt-3">
+                                <div class="inline-flex items-center border border-ivory-300 rounded-lg bg-ivory-100">
+                                    <button onclick="cambiarCantidad('${item.id}', -1)" class="w-7 h-7 flex items-center justify-center text-charcoal-800 hover:bg-ivory-200 rounded-l-lg text-xs font-bold">-</button>
+                                    <span class="px-2.5 text-xs font-bold text-charcoal-900">${item.quantity}</span>
+                                    <button onclick="cambiarCantidad('${item.id}', 1)" class="w-7 h-7 flex items-center justify-center text-charcoal-800 hover:bg-ivory-200 rounded-r-lg text-xs font-bold">+</button>
+                                </div>
+                                <span class="text-xs font-bold text-charcoal-950">${formatMXN(item.price * item.quantity)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            cartSubtotalEl.textContent = formatMXN(subtotal);
+            cartShippingEl.textContent = subtotal === 0 ? "$0 MXN" : (isFreeShipping ? "GRATIS" : formatMXN(shipping));
+            cartTotalEl.textContent = formatMXN(total);
+        }
+
+        /**
+         * Genera el mensaje formateado y abre WhatsApp Business con el pedido listo
+         */
+        function enviarPedidoWhatsApp() {
+            if (cart.length === 0) {
+                mostrarToast("Agrega al menos un artículo antes de enviar tu pedido.");
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const isFreeShipping = subtotal >= CONFIG_TIENDA.envioGratisDesde;
+            const shipping = isFreeShipping ? 0 : CONFIG_TIENDA.costoEnvioBase;
+            const total = subtotal + shipping;
+            const incluyeFilos = cart.some(item => item.category === "camping" && (item.id === "camping-01" || item.id === "camping-04"));
+
+            let lineasProductos = cart.map(item => 
+                `• ${item.quantity}x ${item.name} — ${formatMXN(item.price * item.quantity)}`
+            ).join("\n");
+
+            let mensaje = `Hola equipo de *${CONFIG_TIENDA.nombreTienda}*, me gustaría confirmar disponibilidad y envío para el siguiente pedido:\n\n` +
+                          `${lineasProductos}\n\n` +
+                          `*Subtotal:* ${formatMXN(subtotal)}\n` +
+                          `*Envío:* ${isFreeShipping ? "GRATIS" : formatMXN(shipping)}\n` +
+                          `*Total Estimado:* ${formatMXN(total)}\n`;
+
+            if (incluyeFilos) {
+                mensaje += `\n_Confirmo ser mayor de 18 años y adquirir los artículos de campismo para uso recreativo/trabajo._`;
+            }
+
+            const urlWhatsApp = `https://wa.me/${CONFIG_TIENDA.whatsappNumero}?text=${encodeURIComponent(mensaje)}`;
+            mostrarToast("Abriendo WhatsApp con tu resumen de pedido...");
+            window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
+        }
+
+        // ===================================================================
+        // SISTEMA DE NOTIFICACIONES TOAST
+        // ===================================================================
+        let toastTimer;
+        function mostrarToast(texto) {
+            const toast = document.getElementById("toast-notification");
+            const toastMsg = document.getElementById("toast-message");
+            toastMsg.textContent = texto;
+            toast.classList.remove("translate-y-24", "opacity-0");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 3500);
+        }
+
+        // Inicializar tienda al cargar
+        window.addEventListener("DOMContentLoaded", () => {
+            renderProducts();
+            renderFeaturedVideos();
+            actualizarCarritoUI();
+        });
+    </script>
+</body>
+</html>
